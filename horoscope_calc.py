@@ -836,15 +836,24 @@ def detect_patterns(bodies, mode="日本語"):
     for comp in stellium_groups:
         comp_sorted = sorted(comp, key=lambda x: priority.index(x) if x in priority else 99)
         m_names = " & ".join([get_p_name(m, mode) for m in comp_sorted])
-        
-        avg_pos = sum([body_map[k] for k in comp_sorted]) / len(comp_sorted)
-        s_idx = int((avg_pos % 360) // 30)
+
+        # 0°（魚座30°/牡羊座0°）をまたいでも正しく中心度数を求める円環平均
+        positions = [body_map[k] % 360.0 for k in comp_sorted if k in body_map]
+        if positions:
+            base_pos = positions[0]
+            # 最初の天体を基準(0°)として、各天体との相対角度(-180°〜+180°)に正規化
+            rel_angles = [((pos - base_pos + 180.0) % 360.0) - 180.0 for pos in positions]
+            avg_pos = (base_pos + (sum(rel_angles) / len(rel_angles))) % 360.0
+        else:
+            avg_pos = 0.0
+
+        s_idx = int((avg_pos % 360.0) // 30.0)
         s_keys = list(SIGN_DATA.keys())
         s_loc = get_s_name(s_keys[s_idx], mode) if s_idx < len(s_keys) else ""
-        
+
         lbl = f"ステリウム (周辺: {s_loc})" if mode == "日本語" else f"Stellium (approx. {s_loc})"
         patterns.append(f"{lbl} : {m_names}")
-
+    
     opps = [(a, b) for a, b, t, _ in aspect_pairs if t == "Opposition"]
     squares = [(a, b) for a, b, t, _ in aspect_pairs if t == "Square"]
     trines = [(a, b) for a, b, t, _ in aspect_pairs if t == "Trine"]
