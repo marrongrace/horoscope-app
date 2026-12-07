@@ -962,15 +962,6 @@ if "chart_data" in st.session_state:
                     st.success(localize_text(convert_to_dms(pat), lang))
             else:
                 st.info("*(該当する複合アスペクトはありません)*" if lang=="日本語" else "*(No complex aspects found)*")
-
-            # --- 一時切り分けデバッグ ---
-            with st.expander("🔍 上書き切り分けデバッグ"):
-                import horoscope_calc as hc
-
-                st.write("data['patterns']:", data.get("patterns"))
-                if isinstance(data.get("bodies_raw"), list):
-                    direct_pats = hc.detect_patterns(data["bodies_raw"], mode=lang)
-                    st.write("detect_patterns 直接呼び出し:", direct_pats)
                 
         with tab5:
             if data.get("house_rulers"):
