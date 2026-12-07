@@ -841,9 +841,6 @@ def detect_patterns(bodies, mode="日本語"):
         s_idx = int((avg_pos % 360.0) // 30.0)
         s_keys = list(SIGN_DATA.keys())
         s_loc = get_s_name(s_keys[s_idx], mode) if s_idx < len(s_keys) else ""
-
-        lbl = f"ステリウム (周辺: {s_loc})" if mode == "日本語" else f"Stellium (approx. {s_loc})"
-        patterns.append(f"{lbl} : {m_names}")
         
         print("DEBUG stellium:", comp_sorted, "avg_pos:", avg_pos, "s_idx:", s_idx, "s_loc:", s_loc)
         patterns.append(f"{lbl} : {m_names}")
