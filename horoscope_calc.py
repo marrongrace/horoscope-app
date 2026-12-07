@@ -833,7 +833,7 @@ def detect_patterns(bodies, mode="日本語"):
             if len(component) >= 3:
                 stellium_groups.append(component)
 
-   priority = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto"]
+    priority = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto"]
     for comp in stellium_groups:
         comp_sorted = sorted(comp, key=lambda x: priority.index(x) if x in priority else 99)
         m_names = " & ".join([get_p_name(m, mode) for m in comp_sorted])
