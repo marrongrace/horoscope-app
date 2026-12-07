@@ -962,60 +962,7 @@ if "chart_data" in st.session_state:
                     st.success(localize_text(convert_to_dms(pat), lang))
             else:
                 st.info("*(該当する複合アスペクトはありません)*" if lang=="日本語" else "*(No complex aspects found)*")
-
-            # --- 一時デバッグ用 ---
-            with st.expander("🔍 ステリウム確認デバッグ"):
-                import inspect, math
-                import horoscope_calc as hc
-
-                st.write("読み込まれている horoscope_calc のパス:", getattr(hc, "__file__", "不明"))
-                src = inspect.getsource(hc.detect_patterns)
-                st.write("detect_patterns に円環平均(atan2)が含まれるか:", "atan2" in src)
-                st.write("detect_patterns に s_loc があるか:", "s_loc" in src)
-
-                st.write("patterns:", data.get("patterns"))
-                stellium_pats = [
-                    p for p in (data.get("patterns") or [])
-                    if "ステリウム" in str(p) or "Stellium" in str(p)
-                ]
-                st.write("ステリウム判定あり？:", bool(stellium_pats), stellium_pats)
-
-                bodies_raw = data.get("bodies_raw") or []
-                pos_by_key = {b.get("key"): b.get("abs_pos") for b in bodies_raw if isinstance(b, dict)}
-
-                # 画面に出たステリウムの天体名から、実際の角度・平均・星座を計算して比較
-                for sp in stellium_pats:
-                    if ":" in str(sp):
-                        _, right_part = str(sp).split(":", 1)
-                        jp_to_en = {
-                            "太陽": "Sun", "月": "Moon", "水星": "Mercury", "金星": "Venus",
-                            "火星": "Mars", "木星": "Jupiter", "土星": "Saturn",
-                            "天王星": "Uranus", "海王星": "Neptune", "冥王星": "Pluto",
-                        }
-                        names = [x.strip() for x in right_part.split("&")]
-                        keys = [jp_to_en.get(n, n) for n in names]
-                        vals = [pos_by_key[k] for k in keys if k in pos_by_key and pos_by_key[k] is not None]
-
-                        if vals:
-                            arith_avg = sum(vals) / len(vals)
-                            arith_idx = int((arith_avg % 360) // 30)
-
-                            rads = [math.radians(v) for v in vals]
-                            circ_avg = (math.degrees(math.atan2(
-                                sum(math.sin(r) for r in rads) / len(rads),
-                                sum(math.cos(r) for r in rads) / len(rads),
-                            ))) % 360.0
-                            circ_idx = int(circ_avg // 30)
-
-                            signs_jp = [
-                                "牡羊座", "牡牛座", "双子座", "蟹座", "獅子座", "乙女座",
-                                "天秤座", "蠍座", "射手座", "山羊座", "水瓶座", "魚座"
-                            ]
-                            st.write("対象天体キー:", keys)
-                            st.write("対象天体の abs_pos:", vals)
-                            st.write(f"単純平均: {arith_avg:.2f}° → idx={arith_idx} ({signs_jp[arith_idx]})")
-                            st.write(f"円環平均: {circ_avg:.2f}° → idx={circ_idx} ({signs_jp[circ_idx]})")
-
+                
         with tab5:
             if data.get("house_rulers"):
                 ruler_mode_options = (
