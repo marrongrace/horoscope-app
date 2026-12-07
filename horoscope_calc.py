@@ -843,13 +843,22 @@ def detect_patterns(bodies, mode="日本語"):
         mean_y = sum(math.sin(a) for a in angles_rad) / len(angles_rad)
         avg_pos = (math.degrees(math.atan2(mean_y, mean_x))) % 360.0
 
-        avg_pos = sum([body_map[k] for k in comp_sorted]) / len(comp_sorted)
+        # avg_pos = sum([body_map[k] for k in comp_sorted]) / len(comp_sorted)
+        # s_idx = int((avg_pos % 360) // 30)
+        # s_keys = list(SIGN_DATA.keys())
+        # s_loc = get_s_name(s_keys[s_idx], mode) if s_idx < len(s_keys) else ""
+
         s_idx = int((avg_pos % 360) // 30)
         s_keys = list(SIGN_DATA.keys())
-        s_loc = get_s_name(s_keys[s_idx], mode) if s_idx < len(s_keys) else ""
+        raw_key = s_keys[s_idx] if s_idx < len(s_keys) else ""
+        s_loc = get_s_name(raw_key, mode) if raw_key else ""
 
-        lbl = f"ステリウム (周辺: {s_loc})" if mode == "日本語" else f"Stellium (approx. {s_loc})"
-        patterns.append(f"{lbl} : {m_names}")
+        # 一時確認用：実際の raw_key と s_loc をそのまま出す
+        lbl = f"ステリウム (周辺: {s_loc} [pos={avg_pos:.1f}, idx={s_idx}, key={raw_key}, loc={repr(s_loc)}])" if mode == "日本語" else f"Stellium (approx. {s_loc})"
+        patterns.append(f"{lbl} : {m_names}"
+
+        # lbl = f"ステリウム (周辺: {s_loc})" if mode == "日本語" else f"Stellium (approx. {s_loc})"
+        # patterns.append(f"{lbl} : {m_names}")
 
     opps = [(a, b) for a, b, t, _ in aspect_pairs if t == "Opposition"]
     squares = [(a, b) for a, b, t, _ in aspect_pairs if t == "Square"]
