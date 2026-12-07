@@ -958,8 +958,9 @@ if "chart_data" in st.session_state:
 
         with tab4:
             if data["patterns"]:
-                for pat in data["patterns"]:
-                    st.success(localize_text(convert_to_dms(pat), lang))
+                for idx, pat in enumerate(data["patterns"]):
+                    converted_pat = localize_text(convert_to_dms(pat), lang)
+                    st.success(converted_pat)
                     # 確認用：生データ（加工前）もすぐ下に小さく表示
                     st.caption(f"[DEBUG raw #{idx}] {repr(pat)}")
             else:
