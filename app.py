@@ -963,6 +963,15 @@ if "chart_data" in st.session_state:
             else:
                 st.info("*(該当する複合アスペクトはありません)*" if lang=="日本語" else "*(No complex aspects found)*")
 
+            # --- 一時デバッグ用 ---
+            with st.expander("🔍 ステリウム確認デバッグ"):
+                st.write("patterns:", data.get("patterns"))
+                stellium_pats = [p for p in (data.get("patterns") or []) if "ステリウム" in str(p) or "Stellium" in str(p)]
+                st.write("ステリウム判定あり？:", bool(stellium_pats), stellium_pats)
+                st.write("chart_data のキー一覧:", list(data.keys()) if isinstance(data, dict) else type(data))
+                if isinstance(data, dict) and "bodies_raw" in data:
+                    st.write("bodies_raw:", data["bodies_raw"])
+
         with tab5:
             if data.get("house_rulers"):
                 ruler_mode_options = (
