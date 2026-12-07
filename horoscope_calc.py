@@ -836,15 +836,15 @@ def detect_patterns(bodies, mode="日本語"):
     for comp in stellium_groups:
         comp_sorted = sorted(comp, key=lambda x: priority.index(x) if x in priority else 99)
         m_names = " & ".join([get_p_name(m, mode) for m in comp_sorted])
-
+        
         avg_pos = sum([body_map[k] for k in comp_sorted]) / len(comp_sorted)
-        s_idx = int((avg_pos % 360.0) // 30.0)
+        s_idx = int((avg_pos % 360) // 30)
         s_keys = list(SIGN_DATA.keys())
         s_loc = get_s_name(s_keys[s_idx], mode) if s_idx < len(s_keys) else ""
         
-        print("DEBUG stellium:", comp_sorted, "avg_pos:", avg_pos, "s_idx:", s_idx, "s_loc:", s_loc)
+        lbl = f"ステリウム (周辺: {s_loc})" if mode == "日本語" else f"Stellium (approx. {s_loc})"
         patterns.append(f"{lbl} : {m_names}")
-    
+
     opps = [(a, b) for a, b, t, _ in aspect_pairs if t == "Opposition"]
     squares = [(a, b) for a, b, t, _ in aspect_pairs if t == "Square"]
     trines = [(a, b) for a, b, t, _ in aspect_pairs if t == "Trine"]
