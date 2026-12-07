@@ -125,6 +125,9 @@ SIGN_DATA = {
 }
 
 SIGN_NORM_MAP = {
+    "Aries": "Aries", "Taurus": "Taurus", "Gemini": "Gemini", "Cancer": "Cancer",
+    "Leo": "Leo", "Virgo": "Virgo", "Libra": "Libra", "Scorpio": "Scorpio",
+    "Sagittarius": "Sagittarius", "Capricorn": "Capricorn", "Aquarius": "Aquarius", "Pisces": "Pisces",
     "Ari": "Aries", "Tau": "Taurus", "Gem": "Gemini", "Can": "Cancer", "Leo": "Leo", "Vir": "Virgo",
     "Lib": "Libra", "Sco": "Scorpio", "Sag": "Sagittarius", "Cap": "Capricorn", "Aqu": "Aquarius", "Pis": "Pisces",
     "牡羊座": "Aries", "牡牛座": "Taurus", "双子座": "Gemini", "蟹座": "Cancer", "獅子座": "Leo", "乙女座": "Virgo",
@@ -669,8 +672,16 @@ def to_dms(val, is_lat=True, mode="日本語"):
     else:
         return f"{deg}.{minute:02d}.{second:02d} {direction}"
 
+# def get_s_name(key, mode="日本語"):
+#     norm = SIGN_NORM_MAP.get(str(key).strip(), "Aries")
+#     s = SIGN_DATA.get(norm, {"jp": key, "en": key})
+#     return s['jp'] if mode == "日本語" else s['en']
+
 def get_s_name(key, mode="日本語"):
-    norm = SIGN_NORM_MAP.get(str(key).strip(), "Aries")
+    clean_key = str(key).strip()
+    norm = SIGN_NORM_MAP.get(clean_key)
+    if norm is None:
+        norm = clean_key if clean_key in SIGN_DATA else "Aries"
     s = SIGN_DATA.get(norm, {"jp": key, "en": key})
     return s['jp'] if mode == "日本語" else s['en']
 
