@@ -840,7 +840,7 @@ def detect_patterns(bodies, mode="日本語"):
         avg_pos = sum([body_map[k] for k in comp_sorted]) / len(comp_sorted)
         s_idx = int((avg_pos % 360.0) // 30.0)
         s_keys = list(SIGN_DATA.keys())
-        s_loc = get_s_name(s_keys[s_idx]) if s_idx < len(s_keys) else ""
+        s_loc = get_s_name(s_keys[s_idx], mode) if s_idx < len(s_keys) else ""
         
         print("DEBUG stellium:", comp_sorted, "avg_pos:", avg_pos, "s_idx:", s_idx, "s_loc:", s_loc)
         patterns.append(f"{lbl} : {m_names}")
