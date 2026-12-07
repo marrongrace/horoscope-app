@@ -844,9 +844,6 @@ def detect_patterns(bodies, mode="日本語"):
 
         lbl = f"ステリウム (周辺: {s_loc})" if mode == "日本語" else f"Stellium (approx. {s_loc})"
         patterns.append(f"{lbl} : {m_names}")
-        
-        print("DEBUG stellium:", comp_sorted, "avg_pos:", avg_pos, "s_idx:", s_idx, "s_loc:", s_loc)
-        patterns.append(f"{lbl} : {m_names}")
     
     opps = [(a, b) for a, b, t, _ in aspect_pairs if t == "Opposition"]
     squares = [(a, b) for a, b, t, _ in aspect_pairs if t == "Square"]
