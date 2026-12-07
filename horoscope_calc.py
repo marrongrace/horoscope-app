@@ -5,7 +5,6 @@ import requests
 import urllib.parse
 import warnings
 import swisseph as swefw
-import math
 from kerykeion import AstrologicalSubject
 def get_house_ruler_chains(houses_list, bodies_meta, house_name_map, use_5_deg_rule=False, house_cusp_abs=None):
     """
@@ -833,16 +832,12 @@ def detect_patterns(bodies, mode="日本語"):
             if len(component) >= 3:
                 stellium_groups.append(component)
 
-    priority = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto"]
+   priority = ["Sun", "Moon", "Mercury", "Venus", "Mars", "Jupiter", "Saturn", "Uranus", "Neptune", "Pluto"]
     for comp in stellium_groups:
         comp_sorted = sorted(comp, key=lambda x: priority.index(x) if x in priority else 99)
         m_names = " & ".join([get_p_name(m, mode) for m in comp_sorted])
-        
-        angles_rad = [math.radians(body_map[k]) for k in comp_sorted]
-        mean_x = sum(math.cos(a) for a in angles_rad) / len(angles_rad)
-        mean_y = sum(math.sin(a) for a in angles_rad) / len(angles_rad)
-        avg_pos = (math.degrees(math.atan2(mean_y, mean_x))) % 360.0
-        
+
+        avg_pos = sum([body_map[k] for k in comp_sorted]) / len(comp_sorted)
         s_idx = int((avg_pos % 360) // 30)
         s_keys = list(SIGN_DATA.keys())
         s_loc = get_s_name(s_keys[s_idx], mode) if s_idx < len(s_keys) else ""
