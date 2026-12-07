@@ -848,7 +848,8 @@ def detect_patterns(bodies, mode="日本語"):
         s_keys = list(SIGN_DATA.keys())
         s_loc = get_s_name(s_keys[s_idx], mode) if s_idx < len(s_keys) else ""
 
-        lbl = f"ステリウム (周辺: {s_loc})" if mode == "日本語" else f"Stellium (approx. {s_loc})"
+        # lbl = f"ステリウム (周辺: {s_loc})" if mode == "日本語" else f"Stellium (approx. {s_loc})"
+        lbl = f"ステリウム (周辺: {s_loc} [pos={avg_pos:.1f}, idx={s_idx}])" if mode == "日本語" else f"Stellium (approx. {s_loc})"
         patterns.append(f"{lbl} : {m_names}")
 
     opps = [(a, b) for a, b, t, _ in aspect_pairs if t == "Opposition"]
