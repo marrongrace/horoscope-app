@@ -960,6 +960,8 @@ if "chart_data" in st.session_state:
             if data["patterns"]:
                 for pat in data["patterns"]:
                     st.success(localize_text(convert_to_dms(pat), lang))
+                    # 確認用：生データ（加工前）もすぐ下に小さく表示
+                    st.caption(f"[DEBUG raw #{idx}] {repr(pat)}")
             else:
                 st.info("*(該当する複合アスペクトはありません)*" if lang=="日本語" else "*(No complex aspects found)*")
 
